@@ -1514,36 +1514,36 @@ input:focus-visible {
   row-gap: 6px;
 }
 
-.sky-widget-header {
+.sky-top-row {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 6px 8px;
+  gap: 8px;
 }
 
-.sky-mode-tabs {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 4px;
-  padding: 3px;
-  border-radius: 10px;
+.sky-mode-pills {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border-radius: 9px;
   background: var(--bg-card);
   border: 1px solid var(--border-subtle);
 }
 
 .sky-mode-btn {
-  height: 28px;
+  height: 26px;
+  padding: 0 9px;
   border: none;
   border-radius: 7px;
   background: transparent;
   color: var(--text-secondary);
-  font-size: 0.74rem;
+  font-size: 0.72rem;
   font-weight: 700;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 5px;
+  gap: 4px;
   transition: all 0.16s ease;
 }
 
@@ -1559,6 +1559,43 @@ input:focus-visible {
 .sky-widget.is-night-mode .sky-mode-btn.is-active {
   background: var(--brand-deep);
   color: var(--accent-gold-bright);
+}
+
+/* Compact Sunnah Chips */
+.sunnah-compact-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.sunnah-compact-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 9px 12px;
+  border-radius: 12px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-today);
+  color: var(--brand-primary);
+}
+
+.sunnah-compact-chip.is-gold {
+  background: var(--accent-gold-soft);
+  border-color: rgba(201, 151, 46, 0.35);
+  color: var(--text-primary);
+}
+
+.sunnah-compact-chip.is-gold svg {
+  color: var(--accent-gold);
+}
+
+.sunnah-compact-chip.is-warn {
+  background: var(--status-error-bg);
+  border-color: rgba(180, 35, 24, 0.28);
+  color: var(--status-error);
 }
 
 .sky-canvas-box {

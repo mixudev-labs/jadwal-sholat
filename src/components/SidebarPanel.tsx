@@ -1,16 +1,11 @@
 import { useEffect, useMemo, useState } from 'react';
-import {
-  Compass,
-  RefreshCw,
-  Sparkles,
-} from 'lucide-react';
+import { Compass, RefreshCw, Sparkles } from 'lucide-react';
 import type {
   DaySchedule,
   HijriDate,
   LocationData,
   MonthlyScheduleResult,
 } from '../types';
-import { getFallbackHijriDate, getWetonJawa } from '../utils/calendar';
 import {
   bearingToIndonesianDirection,
   calculateDistanceToKaabahKm,
@@ -84,18 +79,6 @@ export function SidebarPanel({
     [wetonHari, hijri]
   );
 
-  // Tomorrow preview (helpful evening reminder for Sunnah fasting / Jumat)
-  const tomorrowMeta = useMemo(() => {
-    const dt = new Date(Date.UTC(zonedTime.year, zonedTime.month - 1, zonedTime.day + 1));
-    const ty = dt.getUTCFullYear();
-    const tm = dt.getUTCMonth() + 1;
-    const td = dt.getUTCDate();
-    const weton = getWetonJawa(ty, tm, td);
-    const tHijri = tomorrowSchedule?.hijri ?? getFallbackHijriDate(ty, tm, td);
-    const sunnah = getSunnahForDate(weton.hari, tHijri).filter((s) => s.isFasting || s.id === 'jumat');
-    return { weton, hijri: tHijri, sunnah };
-  }, [zonedTime.year, zonedTime.month, zonedTime.day, tomorrowSchedule]);
-
   useEffect(() => {
     if (!liveCompass) return;
 
@@ -157,51 +140,28 @@ export function SidebarPanel({
 
   return (
     <aside className="sidebar-card" aria-label="Posisi matahari, fase bulan, sunnah harian, dan arah kiblat">
-      {/* 1. Interactive Sky Arc (Siang/Malam) + Accurate Lunar Phase Card */}
+      {/* 1. Concise Interactive Sky Arc (Siang/Malam) + Lunar Phase */}
       <SkyArcWidget
         now={now}
         nowSeconds={nowSeconds}
         todaySchedule={todaySchedule}
         tomorrowSchedule={tomorrowSchedule}
-        hijri={hijri}
         solarInfo={solarInfo}
         liveClockText={liveClockText}
         utcOffsetLabel={location.utcOffsetLabel}
       />
 
-      {/* 2. UNIQUE: Sunnah & Ibadah Hari Ini + Besok */}
-      <div className="sidebar-section-box sunnah-box">
-        <div className="mini-kicker">
-          <Sparkles size={11} style={{ verticalAlign: 'middle', marginRight: 4 }} />
-          Ibadah &amp; Sunnah Hari Ini
+      {/* 2. Compact Sunnah Chip Strip (only shown when today has a special observance) */}
+      {todaySunnah.length > 0 && (
+        <div className="sunnah-compact-list" aria-label="Sunnah hari ini">
+          {todaySunnah.map((item) => (
+            <div key={item.id} className={`sunnah-compact-chip is-${item.kind}`}>
+              <Sparkles size={13} />
+              <span>{item.title}</span>
+            </div>
+          ))}
         </div>
-
-        {todaySunnah.length > 0 ? (
-          <div className="sunnah-list">
-            {todaySunnah.map((item) => (
-              <div key={item.id} className={`sunnah-item is-${item.kind}`}>
-                <strong>{item.title}</strong>
-                <span>{item.detail}</span>
-              </div>
-            ))}
-          </div>
-        ) : (
-          <div className="sunnah-empty">
-            Perbanyak dzikir pagi–petang, tilawah Al-Qur&apos;an, dan jaga shalat tepat waktu.
-          </div>
-        )}
-
-        <div className="tomorrow-teaser">
-          <span className="tomorrow-label">Besok</span>
-          <span className="tomorrow-val">
-            {tomorrowMeta.weton.hari} {tomorrowMeta.weton.pasaran} · {tomorrowMeta.hijri.day}{' '}
-            {tomorrowMeta.hijri.monthName}
-            {tomorrowMeta.sunnah.length > 0 && (
-              <b className="tomorrow-badge"> · {tomorrowMeta.sunnah[0].title}</b>
-            )}
-          </span>
-        </div>
-      </div>
+      )}
 
       {/* 3. UNIQUE: Dark Emerald Qibla Compass Card */}
       <div className="qibla-card">
