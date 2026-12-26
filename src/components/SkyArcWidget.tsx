@@ -277,14 +277,6 @@ export function SkyArcWidget({
         </div>
       </div>
 
-      {/* Minimal Lunar Phase Card (Image + Name + %) */}
-      <div className="moon-phase-card">
-        <MoonPhaseIcon phase={moon.phase} size={40} />
-        <div className="moon-phase-info">
-          <div className="moon-phase-name">{moon.nameId}</div>
-          <div className="moon-phase-meta tabular-nums">{moon.illuminationPct}% terang</div>
-        </div>
-      </div>
     </div>
   );
 }

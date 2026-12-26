@@ -1561,41 +1561,213 @@ input:focus-visible {
   color: var(--accent-gold-bright);
 }
 
-/* Compact Sunnah Chips */
-.sunnah-compact-list {
+/* Daily guidance */
+.daily-note-card,
+.moon-feature-card {
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  min-width: 0;
+}
+
+.daily-note-card {
+  padding: 12px;
+  background: var(--bg-card-alt);
+  box-shadow: 0 7px 18px rgba(16, 48, 35, 0.05);
+}
+
+.moon-feature-card {
+  overflow: hidden;
+  padding: 15px;
+  color: #f8f2dc;
+  background:
+    radial-gradient(circle at 50% 43%, rgba(238, 205, 119, 0.13), transparent 34%),
+    linear-gradient(155deg, #0b2119 0%, #102f23 54%, #173e2e 100%);
+  border-color: var(--brand-deep-border);
+}
+
+.moon-feature-header {
   display: flex;
-  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.moon-feature-header svg {
+  flex-shrink: 0;
+  color: var(--accent-gold-bright);
+}
+
+.moon-feature-kicker {
+  display: block;
+  color: var(--accent-gold-bright);
+  font-size: 0.63rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.moon-feature-header h2 {
+  margin: 2px 0 0;
+  font-size: 1rem;
+  line-height: 1.2;
+}
+
+.moon-feature-visual {
+  display: grid;
+  place-items: center;
+  min-height: 206px;
+  margin: 4px 0 2px;
+}
+
+.moon-feature-visual svg {
+  filter: drop-shadow(0 0 18px rgba(255, 255, 255, 0.34));
+}
+
+.moon-feature-summary {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(199, 216, 206, 0.17);
+}
+
+.moon-feature-summary strong,
+.moon-feature-summary span {
+  display: block;
+}
+
+.moon-feature-summary strong {
+  font-size: 0.98rem;
+  color: #ffffff;
+}
+
+.moon-feature-summary span {
+  margin-top: 3px;
+  color: var(--text-on-deep-muted);
+  font-size: 0.72rem;
+  line-height: 1.35;
+}
+
+.moon-feature-percent {
+  flex-shrink: 0;
+  text-align: right;
+}
+
+.moon-feature-percent b {
+  display: block;
+  color: var(--accent-gold-bright);
+  font-family: var(--font-mono);
+  font-size: 1.05rem;
+}
+
+.moon-feature-percent span {
+  margin-top: 0;
+}
+
+.daily-note-list {
+  display: grid;
   gap: 6px;
 }
 
-.sunnah-compact-chip {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 7px;
-  padding: 9px 12px;
-  border-radius: 12px;
-  font-size: 0.8rem;
-  font-weight: 700;
-  border: 1px solid var(--border-subtle);
-  background: var(--bg-today);
-  color: var(--brand-primary);
+.daily-note-item,
+.daily-note-empty {
+  border: 1px solid rgba(91, 133, 108, 0.18);
+  border-radius: 10px;
+  background: var(--bg-card);
 }
 
-.sunnah-compact-chip.is-gold {
-  background: var(--accent-gold-soft);
-  border-color: rgba(201, 151, 46, 0.35);
-  color: var(--text-primary);
+.daily-note-item {
+  padding: 9px 10px;
 }
 
-.sunnah-compact-chip.is-gold svg {
-  color: var(--accent-gold);
+.daily-note-empty {
+  display: grid;
+  place-items: center;
+  min-height: 48px;
+  padding: 8px;
+  color: #7b9b88;
 }
 
-.sunnah-compact-chip.is-warn {
-  background: var(--status-error-bg);
-  border-color: rgba(180, 35, 24, 0.28);
-  color: var(--status-error);
+.daily-note-item.is-gold {
+  background: #fff8e6;
+  border-color: rgba(201, 151, 46, 0.2);
+}
+
+.daily-note-item.is-warn {
+  background: #fff1ef;
+  border-color: rgba(180, 35, 24, 0.16);
+}
+
+.daily-note-item.is-green {
+  background: #eff9f1;
+  border-color: rgba(20, 108, 67, 0.14);
+}
+
+.daily-note-item-title {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  color: #234d39;
+  font-size: 0.79rem;
+  font-weight: 650;
+  line-height: 1.4;
+}
+
+.daily-note-item-title svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: #c9972e;
+  stroke-width: 2.2;
+}
+
+.daily-note-item p {
+  margin: 4px 0 0 22px;
+  color: #5e7568;
+  font-size: 0.71rem;
+  line-height: 1.45;
+}
+
+[data-theme='dark'] .daily-note-card {
+  background: linear-gradient(145deg, #172a22 0%, #14241e 100%);
+  box-shadow: 0 7px 18px rgba(0, 0, 0, 0.16);
+}
+
+[data-theme='dark'] .daily-note-item,
+[data-theme='dark'] .daily-note-empty {
+  border-color: rgba(153, 190, 169, 0.16);
+  background: #1d3027;
+}
+
+[data-theme='dark'] .daily-note-empty {
+  color: #8fb4a0;
+}
+
+[data-theme='dark'] .daily-note-item.is-gold {
+  background: #302b1f;
+  border-color: rgba(240, 207, 121, 0.2);
+}
+
+[data-theme='dark'] .daily-note-item.is-warn {
+  background: #342322;
+  border-color: rgba(239, 139, 128, 0.18);
+}
+
+[data-theme='dark'] .daily-note-item.is-green {
+  background: #1d3529;
+  border-color: rgba(74, 177, 119, 0.18);
+}
+
+[data-theme='dark'] .daily-note-item-title {
+  color: #e4f0e8;
+}
+
+[data-theme='dark'] .daily-note-item-title svg {
+  color: #f0cf79;
+}
+
+[data-theme='dark'] .daily-note-item p {
+  color: #a8beb1;
 }
 
 .sky-canvas-box {
@@ -1656,59 +1828,6 @@ input:focus-visible {
   font-size: 0.64rem;
   color: var(--text-on-deep-muted);
   line-height: 1.3;
-}
-
-/* Accurate Lunar Phase Card */
-.moon-phase-card {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 10px 12px;
-  border-radius: 12px;
-  background: linear-gradient(135deg, #10261d 0%, #173a2c 100%);
-  border: 1px solid var(--brand-deep-border);
-  color: var(--text-on-deep);
-}
-
-.moon-phase-visual {
-  flex-shrink: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.moon-phase-info {
-  min-width: 0;
-  flex: 1;
-}
-
-.moon-phase-kicker {
-  font-size: 0.61rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--accent-gold-bright);
-}
-
-.moon-phase-name {
-  margin-top: 1px;
-  font-size: 0.88rem;
-  font-weight: 800;
-  color: #ffffff;
-  line-height: 1.2;
-}
-
-.moon-phase-meta {
-  margin-top: 2px;
-  font-size: 0.72rem;
-  font-weight: 600;
-  color: var(--text-on-deep);
-}
-
-.moon-phase-sub {
-  margin-top: 1px;
-  font-size: 0.66rem;
-  color: var(--text-on-deep-muted);
 }
 
 .solar-status-text {

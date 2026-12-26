@@ -1,3 +1,4 @@
+import { useId } from 'react';
 import { buildMoonLitPath } from '../utils/moon';
 
 interface MoonPhaseIconProps {
@@ -13,7 +14,8 @@ interface MoonPhaseIconProps {
  */
 export function MoonPhaseIcon({ phase, size = 46, className }: MoonPhaseIconProps) {
   const litPath = buildMoonLitPath(phase, 50, 50, 40);
-  const uid = `moon-${Math.round(phase * 1000)}`;
+  const instanceId = useId().replace(/:/g, '');
+  const uid = `moon-${instanceId}`;
 
   return (
     <svg
@@ -29,9 +31,13 @@ export function MoonPhaseIcon({ phase, size = 46, className }: MoonPhaseIconProp
           <stop offset="100%" stopColor="#F0CF79" stopOpacity="0" />
         </radialGradient>
         <radialGradient id={`${uid}-lit`} cx="42%" cy="38%" r="65%">
-          <stop offset="0%" stopColor="#FFF8DF" />
-          <stop offset="65%" stopColor="#F2DFAC" />
-          <stop offset="100%" stopColor="#D7BA6B" />
+          <stop offset="0%" stopColor="#FFF8DF" stopOpacity="0.25" />
+          <stop offset="100%" stopColor="#D7BA6B" stopOpacity="0.08" />
+        </radialGradient>
+        <radialGradient id={`${uid}-surface`} cx="38%" cy="32%" r="68%">
+          <stop offset="0%" stopColor="#f3eee0" />
+          <stop offset="60%" stopColor="#bcb8aa" />
+          <stop offset="100%" stopColor="#696a62" />
         </radialGradient>
         <clipPath id={`${uid}-clip`}>
           <circle cx="50" cy="50" r="40" />
@@ -41,26 +47,32 @@ export function MoonPhaseIcon({ phase, size = 46, className }: MoonPhaseIconProp
       {/* Soft halo glow */}
       <circle cx="50" cy="50" r="49" fill={`url(#${uid}-glow)`} />
 
-      {/* Dark side (subtle earthshine) */}
+      {/* Dark side with subtle earthshine */}
       <circle
         cx="50"
         cy="50"
         r="40"
-        fill="#1E312A"
+        fill="#17251f"
         stroke="rgba(228,188,91,0.3)"
         strokeWidth="1.4"
       />
 
-      {/* Illuminated terminator shape */}
+      {/* NASA/Three.js lunar surface texture, clipped to the computed phase */}
       {litPath && (
         <g clipPath={`url(#${uid}-clip)`}>
+          <path d={litPath} fill={`url(#${uid}-surface)`} />
+          <image
+            href="/moon-phases/moon-texture.jpg"
+            x="10"
+            y="10"
+            width="80"
+            height="80"
+            preserveAspectRatio="xMidYMid slice"
+            opacity="0.72"
+            style={{ mixBlendMode: 'multiply' }}
+            clipPath={`url(#${uid}-clip)`}
+          />
           <path d={litPath} fill={`url(#${uid}-lit)`} />
-          {/* Subtle lunar maria texture craters */}
-          <circle cx="38" cy="36" r="8" fill="#BFA45B" opacity="0.16" />
-          <circle cx="59" cy="44" r="10" fill="#BFA45B" opacity="0.14" />
-          <circle cx="46" cy="64" r="6.5" fill="#BFA45B" opacity="0.15" />
-          <circle cx="64" cy="28" r="4.5" fill="#BFA45B" opacity="0.12" />
-          <circle cx="31" cy="55" r="5" fill="#BFA45B" opacity="0.12" />
         </g>
       )}
     </svg>
