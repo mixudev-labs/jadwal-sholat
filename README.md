@@ -1,5 +1,7 @@
 # Jadwal Shalat & Waktu Ibadah Realtime
 
+**Live website:** [jadwal-sholat-omega.vercel.app](https://jadwal-sholat-omega.vercel.app/)
+
 Website jadwal shalat harian dan bulanan **realtime** berbasis **React + TypeScript + Vite**, dirancang untuk deployment otomatis di **Vercel tanpa database server** (seluruh preferensi lokasi, tema, pengaturan metode hisab, dan cache jadwal tersimpan lokal di browser tiap pengguna via `localStorage`).
 
 ## Fitur Utama
